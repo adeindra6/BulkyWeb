@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "8ZFDpvmr3Z4=",
+  "dgSpecHash": "FZcn2wmVjsk=",
   "success": true,
-  "projectFilePath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/BulkyWeb/BulkyWeb.csproj",
+  "projectFilePath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/BulkyWeb.csproj",
   "expectedPackageFiles": [
     "/Users/adeindra6/.nuget/packages/azure.core/1.25.0/azure.core.1.25.0.nupkg.sha512",
     "/Users/adeindra6/.nuget/packages/azure.identity/1.7.0/azure.identity.1.7.0.nupkg.sha512",

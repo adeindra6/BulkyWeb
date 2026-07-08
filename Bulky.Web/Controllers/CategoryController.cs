@@ -24,8 +24,15 @@ namespace BulkyWeb.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Category obj)
+        [ValidateAntiForgeryToken]
+        [ActionName("Create")]
+        public IActionResult CreatePOST(Category obj)
         {
+            if (!String.IsNullOrEmpty(obj.Name) && _db.Categories.Any(c => c.Name.ToLower() == obj.Name.ToLower()))
+            {
+                ModelState.AddModelError("", "Category name already exists.");
+            }
+            
             if (obj.Name == obj.DisplayOrder.ToString())
             {
                 ModelState.AddModelError("name", "The Display Order cannot exactly match the Name.");
@@ -56,8 +63,15 @@ namespace BulkyWeb.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Category obj)
+        [ValidateAntiForgeryToken]
+        [ActionName("Edit")]
+        public IActionResult EditPOST(Category obj)
         {
+            if (!String.IsNullOrEmpty(obj.Name) && _db.Categories.Any(c => c.Name.ToLower() == obj.Name.ToLower() && c.Id != obj.Id))
+            {
+                ModelState.AddModelError("", "Category name already exists.");
+            }
+
             if (ModelState.IsValid)
             {
                 _db.Categories.Update(obj);

@@ -4076,11 +4076,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/BulkyWeb/BulkyWeb.csproj",
+      "projectUniqueName": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/BulkyWeb.csproj",
       "projectName": "BulkyWeb",
-      "projectPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/BulkyWeb/BulkyWeb.csproj",
+      "projectPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/BulkyWeb.csproj",
       "packagesPath": "/Users/adeindra6/.nuget/packages/",
-      "outputPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/BulkyWeb/obj/",
+      "outputPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/adeindra6/.nuget/NuGet/NuGet.Config"

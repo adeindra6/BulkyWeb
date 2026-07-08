@@ -10,9 +10,9 @@ namespace Bulky.Models
         [Required]
         [MaxLength(30)]
         [DisplayName("Display Name")]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         [DisplayName("Display Order")]
         [Range(1, 100, ErrorMessage = "Display Order must be between 1 - 100")]
-        public int DisplayOrder { get; set; }
+        public int? DisplayOrder { get; set; }
     }
 }
