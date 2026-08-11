@@ -1,3 +1,4 @@
+using Bulky.Business.Services.IServices;
 using Bulky.DataAccess.Data;
 using Bulky.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -6,19 +7,19 @@ namespace BulkyWeb.Controllers
 {
     public class CategoryController : Controller
     {
-        private readonly ApplicationDbContext _db;
-        public CategoryController(ApplicationDbContext db)
+        private readonly ICategoryService _categoryService;
+        public CategoryController(ICategoryService categoryService)
         {
-            _db = db;
+            _categoryService = categoryService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            List<Category> objCategoryList = _db.Categories.ToList();
-            return View(objCategoryList);
+            var categories = await _categoryService.GetAllCategoriesAsync();
+            return View(categories);
         }
 
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
             return View();
         }
@@ -26,35 +27,29 @@ namespace BulkyWeb.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Create")]
-        public IActionResult CreatePOST(Category obj)
+        public async Task<IActionResult> CreatePOST(Category obj)
         {
-            if (!String.IsNullOrEmpty(obj.Name) && _db.Categories.Any(c => c.Name.ToLower() == obj.Name.ToLower()))
+            if (!String.IsNullOrEmpty(obj.Name) && !await _categoryService.IsCategoryNameUniqueAsync(obj.Name))
             {
                 ModelState.AddModelError("", "Category name already exists.");
-            }
-            
-            if (obj.Name == obj.DisplayOrder.ToString())
-            {
-                ModelState.AddModelError("name", "The Display Order cannot exactly match the Name.");
             }
 
             if (ModelState.IsValid)
             {
-                _db.Categories.Add(obj);
-                _db.SaveChanges();
+                await _categoryService.CreateCategoryAsync(obj);
                 TempData["success"] = "Category created successfully";
                 return RedirectToAction("Index");
             }
             return View();
         }
 
-        public IActionResult Edit(int? id)
+        public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || id == 0)
             {
                 return NotFound();
             }
-            Category categoryFromDb = _db.Categories.Find(id);
+            var categoryFromDb = await _categoryService.GetCategoryByIdAsync(id.Value);
             if (categoryFromDb == null)
             {
                 return NotFound();
@@ -65,30 +60,29 @@ namespace BulkyWeb.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Edit")]
-        public IActionResult EditPOST(Category obj)
+        public async Task<IActionResult> EditPOST(Category obj)
         {
-            if (!String.IsNullOrEmpty(obj.Name) && _db.Categories.Any(c => c.Name.ToLower() == obj.Name.ToLower() && c.Id != obj.Id))
+            if (!String.IsNullOrEmpty(obj.Name) && !await  _categoryService.IsCategoryNameUniqueAsync(obj.Name, obj.Id))
             {
                 ModelState.AddModelError("", "Category name already exists.");
             }
 
             if (ModelState.IsValid)
             {
-                _db.Categories.Update(obj);
-                _db.SaveChanges();
+                await _categoryService.UpdateCategoryAsync(obj);
                 TempData["success"] = "Category updated successfully";
                 return RedirectToAction("Index");
             }
             return View();
         }
 
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || id == 0)
             {
                 return NotFound();
             }
-            Category categoryFromDb = _db.Categories.Find(id);
+            var categoryFromDb = await _categoryService.GetCategoryByIdAsync(id.Value);
             if (categoryFromDb == null)
             {
                 return NotFound();
@@ -97,16 +91,14 @@ namespace BulkyWeb.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
-        public IActionResult DeletePOST(int? id)
+        public async Task<IActionResult> DeletePOST(int? id)
         {
-            Category? obj = _db.Categories.Find(id);
-            if (obj == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            _db.Categories.Remove(obj);
-            _db.SaveChanges();
+            await _categoryService.DeleteCategoryAsync(id.Value);
             TempData["success"] = "Category deleted successfully";
 
             return RedirectToAction("Index");

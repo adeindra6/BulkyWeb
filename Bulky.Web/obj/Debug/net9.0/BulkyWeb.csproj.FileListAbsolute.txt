@@ -625,3 +625,5 @@
 /Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/obj/Debug/net9.0/BulkyWeb.pdb
 /Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/obj/Debug/net9.0/BulkyWeb.genruntimeconfig.cache
 /Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/obj/Debug/net9.0/ref/BulkyWeb.dll
+/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/bin/Debug/net9.0/Bulky.Business.dll
+/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Web/bin/Debug/net9.0/Bulky.Business.pdb

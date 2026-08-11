@@ -1478,6 +1478,20 @@
           }
         }
       },
+      "Bulky.Business/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Bulky.DataAccess": "1.0.0",
+          "Bulky.Models": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Bulky.Business.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Bulky.Business.dll": {}
+        }
+      },
       "Bulky.DataAccess/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
@@ -4043,6 +4057,11 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "Bulky.Business/1.0.0": {
+      "type": "project",
+      "path": "../Bulky.Business/Bulky.Business.csproj",
+      "msbuildProject": "../Bulky.Business/Bulky.Business.csproj"
+    },
     "Bulky.DataAccess/1.0.0": {
       "type": "project",
       "path": "../Bulky.DataAccess/Bulky.DataAccess.csproj",
@@ -4061,6 +4080,7 @@
   },
   "projectFileDependencyGroups": {
     "net9.0": [
+      "Bulky.Business >= 1.0.0",
       "Bulky.DataAccess >= 1.0.0",
       "Bulky.Models >= 1.0.0",
       "Bulky.Utility >= 1.0.0",
@@ -4095,6 +4115,9 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
+            "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Business/Bulky.Business.csproj": {
+              "projectPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.Business/Bulky.Business.csproj"
+            },
             "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.DataAccess/Bulky.DataAccess.csproj": {
               "projectPath": "/Users/adeindra6/Developer/self/learning/udemy_dotnet/Bulky/Bulky.DataAccess/Bulky.DataAccess.csproj"
             },
