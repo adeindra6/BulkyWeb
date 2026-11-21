@@ -8,10 +8,12 @@ namespace Bulky.Models
     {
         [Key]
         public int Id { get; set; }
+
         [Required]
         [MaxLength(30)]
         [Display(Name = "Category Name")]
         public string Name { get; set; } = string.Empty;
+        
         [Display(Name = "Display Order")]
         // [ValidateNever]
         [Range(0, 100, ErrorMessage = "Display Order must be between 0 - 100")]
